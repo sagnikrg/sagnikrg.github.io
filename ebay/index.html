@@ -66,6 +66,11 @@ hr.rainbow{border:0;height:6px;background:linear-gradient(90deg,red,orange,yello
 html.lite *{animation:none!important;transition:none!important}
 html.lite body{background-image:none}
 html.lite h1{color:#ff2bd6;background:none;-webkit-background-clip:initial;background-clip:initial;filter:none;text-shadow:3px 3px 0 #5a00a8}
+.controls{max-width:980px;margin:22px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.controls button,.controls select{font:bold .95rem "Comic Sans MS",cursive;background:#14002a;color:#fff;border:3px outset #ff2bd6;padding:4px 12px;cursor:pointer}
+.controls button.on{background:#ff2bd6;color:#000;border-style:inset}
+.controls select{border-color:#00e1ff}
+.cat{align-self:flex-start;font-size:.75rem;font-weight:bold;background:#7a00ff;color:#fff;padding:1px 8px;border:1px solid #ff7af6}
 </style>
 <script>
 (function(){var n=navigator,c=n.connection||{};
@@ -87,67 +92,69 @@ document.documentElement.classList.add("lite");})();
 <span>💸 Cash or PayPal</span>
 <span>🥺 Prices are fair, so little haggling please</span>
 </div>
+<div class="controls" id="controls"><span id="cats"></span>
+<select id="sort" aria-label="Sort"><option value="">✨ Sort: my picks</option><option value="up">💸 Price: low → high</option><option value="down">💰 Price: high → low</option></select></div>
 <main>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph"><img loading="lazy" src="img/xbox.jpg" alt="Xbox Series X in its box"></div>
-<div class="body"><div class="top"><h2>Xbox Series X 1 TB set</h2><div class="price">€720</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>Xbox Series X 1 TB set</h2><div class="price">€720</div></div>
 <p>The Series X with the original box, two wireless controllers and a dual charging dock. Factory reset before handover.</p>
 <p class="inc">Console, 2 controllers, Bigben dual charger, power + HDMI cable, box</p></div>
 </article>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph"><img loading="lazy" src="img/ssd.jpg" alt="WD_BLACK SN850P SSD"></div>
-<div class="body"><div class="top"><h2>WD_BLACK SN850P 2 TB (PS5 SSD)</h2><div class="price">€379</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>WD_BLACK SN850P 2 TB (PS5 SSD)</h2><div class="price">€379</div></div>
 <p>Officially licensed PS5 expansion SSD with heatsink. Drops straight into the PS5, also works in a PC (PCIe 4.0, up to 7300 MB/s). Formatted before handover.</p>
 <p class="inc">SSD with heatsink</p></div>
 </article>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph"><img loading="lazy" src="img/piano.jpg" alt="Casio digital piano with stand and bench"></div>
-<div class="body"><div class="top"><h2>Casio CDP-S110 digital piano set</h2><div class="price">€340</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>Casio CDP-S110 digital piano set</h2><div class="price">€340</div></div>
 <p>88 weighted keys, great to start or keep playing. Sold as a complete set only.</p>
 <p class="inc">Piano, X-stand, height-adjustable padded bench, sustain pedal, power adapter, music rest, "Pop Piano School" book</p></div>
 </article>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph"><img loading="lazy" src="img/tv.jpg" alt="Samsung 55 inch TV"></div>
-<div class="body"><div class="top"><h2>Samsung 55" 4K Smart TV</h2><div class="price">€280</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>Samsung 55" 4K Smart TV</h2><div class="price">€280</div></div>
 <p>GU55TU6979, Crystal UHD, Netflix / YouTube / Prime built in. No dead pixels, no scratches. No box, so bring a car and a blanket.</p>
 <p class="inc">TV, remote, feet, screws</p></div>
 </article>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph">photo coming soon</div>
-<div class="body"><div class="top"><h2>Philips Hue lights bundle</h2><div class="price">€95</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>Philips Hue lights bundle</h2><div class="price">€95</div></div>
 <p>Hue bridge with three colour bulbs, the Flux Gradient lightstrip (3 m), plus a bonus WiFi colour bulb. Bought February 2026. Bridge reset before handover.</p>
 <p class="inc">Hue bridge, 3 Hue E27 colour bulbs, 3 m gradient lightstrip + adapter, Hama WiFi colour bulb</p></div>
 </article>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph">photo coming soon</div>
-<div class="body"><div class="top"><h2>Hama smart heating set</h2><div class="price">€75</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>Hama smart heating set</h2><div class="price">€75</div></div>
 <p>WiFi radiator control: set temperatures from the app or by voice (Alexa / Google), and the window contact turns the heating down when the window opens. Saves real money this winter.</p>
 <p class="inc">Gateway, 3 radiator thermostats with adapters, door/window contact</p></div>
 </article>
 
-<article class="card sold">
+<article class="card sold" data-cat="Technology">
 <div class="ph"><img loading="lazy" src="img/vacuum.jpg" alt="Xiaomi robot vacuum"></div>
-<div class="body"><div class="top"><h2>Xiaomi Robot Vacuum E5</h2><div class="price">€65</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>Xiaomi Robot Vacuum E5</h2><div class="price">€65</div></div>
 <p>Cleans on its own and goes back to its dock by itself. Controlled with the Xiaomi Home app. Cleaned before handover.</p>
 <p class="inc">Robot, charging dock, original box</p></div>
 </article>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph">photo coming soon</div>
-<div class="body"><div class="top"><h2>10 Hama smart plugs</h2><div class="price">€60</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>10 Hama smart plugs</h2><div class="price">€60</div></div>
 <p>Mini WiFi plugs with energy monitoring, app or voice control. All 10 for €60, or €7 each if you want a couple.</p>
 <p class="inc">10 plugs, all reset</p></div>
 </article>
 
-<article class="card">
+<article class="card" data-cat="Technology">
 <div class="ph"><img loading="lazy" src="img/turntable.jpg" alt="Wooden record player"></div>
-<div class="body"><div class="top"><h2>Record player with Bluetooth</h2><div class="price">€35</div></div>
+<div class="body"><span class="cat"></span><div class="top"><h2>Record player with Bluetooth</h2><div class="price">€35</div></div>
 <p>Digitnow wooden turntable with built-in speakers and Bluetooth. Plays 33/45/78. USB, AUX in, RCA out. Record not included.</p>
 <p class="inc">Record player, power adapter</p></div>
 </article>
@@ -160,5 +167,19 @@ document.documentElement.classList.add("lite");})();
 <span class="small">Best viewed in Netscape Navigator 4.0 at 800×600 · tissues not included</span><br>
 <img src="img/best_viewed.gif" width="176" height="62" alt="Best viewed in Netscape Navigator 4.0" style="image-rendering:pixelated;margin-top:10px">
 </footer>
+<script>
+(function(){
+var main=document.querySelector("main"),cards=[].slice.call(main.querySelectorAll(".card")),cur="All";
+cards.forEach(function(c,i){c.dataset.i=i;c.dataset.p=parseFloat(c.querySelector(".price").textContent.replace(/[^0-9.]/g,""))||0;c.querySelector(".cat").textContent=c.dataset.cat;});
+var cats=["All"];cards.forEach(function(c){if(cats.indexOf(c.dataset.cat)<0)cats.push(c.dataset.cat)});
+var box=document.getElementById("cats");
+function draw(){box.innerHTML="";cats.forEach(function(k){var b=document.createElement("button");b.textContent=k;if(k===cur)b.className="on";b.onclick=function(){cur=k;draw();apply()};box.appendChild(b);box.appendChild(document.createTextNode(" "))});}
+function apply(){var m=document.getElementById("sort").value;
+ cards.slice().sort(function(a,b){var s=a.classList.contains("sold")-b.classList.contains("sold");if(s)return s;
+  if(m==="up")return a.dataset.p-b.dataset.p;if(m==="down")return b.dataset.p-a.dataset.p;return a.dataset.i-b.dataset.i})
+ .forEach(function(c){c.style.display=(cur==="All"||c.dataset.cat===cur)?"":"none";main.appendChild(c)});}
+document.getElementById("sort").onchange=apply;if(cats.length<3)box.style.display="inline";draw();apply();
+})();
+</script>
 </body>
 </html>
