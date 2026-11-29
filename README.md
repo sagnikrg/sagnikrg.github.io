@@ -23,7 +23,8 @@ I am presently working as a Doctoral Student with [Dr. David Luitz](https://dlui
 
 ### Gieger Counter :
 
-<span style="display:inline-block;background:#000;border:3px inset #888;padding:4px 8px"><img src="https://komarev.com/ghpvc/?username=sagnikrg-homepage&base=11337&label=VISITORS&color=39ff14&labelColor=000000&style=flat-square&abbreviated=false" alt="Visitor count"></span>
+<span class="gcount"></span>
+<script src="/counter.js" defer></script>
 
 
 ### Connected Authors: Sagnik Edition
