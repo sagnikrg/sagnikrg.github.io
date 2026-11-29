@@ -21,6 +21,11 @@ I am presently working as a Doctoral Student with [Dr. David Luitz](https://dlui
 * I did my MS Thesis at the Tata Institute of Fundamental Research [(TIFR)](https://www.tifr.res.in/), Mumbai, with Dr. Rajdeep Sensarma , studying Phonon-Electron Equilibration using Keldysh Field Theory
 * Earlier I have been a [NIUS](https://nius.hbcse.tifr.res.in) Fellow at [HBCSE (TIFR)](http://www.hbcse.tifr.res.in/) and a Visiting Summer Fellow at the [Laborotoire Kastler Brossel](https://www.quentinglorieux.fr/theses) at Paris, France.
 
+### Gieger Counter :
+
+<span style="display:inline-block;background:#000;border:3px inset #888;padding:4px 8px"><img src="https://komarev.com/ghpvc/?username=sagnikrg-homepage&base=11337&label=VISITORS&color=39ff14&labelColor=000000&style=flat-square&abbreviated=false" alt="Visitor count"></span>
+
+
 ### Connected Authors: Sagnik Edition
 
 The physicists whose papers fill my bookshelf, and who wrote with whom. Bubble size is the number of their papers in my collection, line thickness the number of papers the two wrote together. Click a bubble or type a name to explore ([open full screen](https://sagnikrg.github.io/connected-authors/)).
@@ -38,11 +43,6 @@ Reports from some other works are also publicly available here:
 
 - [Laborotoire Kastler Brossel, with Prof. Quentin Gloreiux](https://sagnikrg.github.io/LKB.pdf), 
 - [Self-duality conditions of Non-Integrable Unitaries (beyond SU(2)), with Prof. Sreejith GJ](https://sagnikrg.github.io/UnitaryEvolutions.pdf)
-
-
-### Gieger Counter :
-
-<span style="display:inline-block;background:#000;border:3px inset #888;padding:4px 8px"><img src="https://komarev.com/ghpvc/?username=sagnikrg-homepage&base=11337&label=VISITORS&color=39ff14&labelColor=000000&style=flat-square&abbreviated=false" alt="Visitor count"></span>
 
 
 ### Quick Links
