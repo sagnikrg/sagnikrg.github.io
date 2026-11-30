@@ -25,19 +25,40 @@ h2{margin:0;font-size:1.1rem;line-height:1.3}
 .inc{color:#6b655b;font-size:.9rem}
 .demo{display:block;width:100%;max-height:340px;margin-top:12px;border-radius:6px}
 .cat,.fr{display:none}
+.bar{position:sticky;top:0;z-index:5;background:#22201c;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.bar div{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar b{font-size:1.25rem;margin-left:auto;font-variant-numeric:tabular-nums}
+.bar small{color:#d9d3c7}
+.bar button{font:inherit;font-size:.9rem;color:#fff;background:none;border:1px solid #8b8478;border-radius:6px;padding:3px 10px;cursor:pointer}
+.card{cursor:pointer;position:relative}
+.card:focus-visible{outline:3px solid #2f6b4f;outline-offset:2px}
+.card.on{border-color:#2f6b4f;box-shadow:0 0 0 3px #2f6b4f}
+.card.on::after{content:"✓";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#2f6b4f;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
 <header>
 <h1>Furniture from the flat</h1>
 <p class="de">Möbel aus der Wohnung</p>
-<p class="intro">I am moving out on 20 December, and these are my own things that could stay in the flat. Before I list them publicly, would you like to take over any of them? Just send me a message.</p>
+<p class="intro">I am moving out on 20 December, and these are my own things that could stay in the flat. Before I list them publicly, would you like to take over any of them? Tap the ones you like and the total shows on top, then just send me a message.</p>
 </header>
+<div class="bar" aria-live="polite"><div><span id="n">Nothing selected yet</span><small id="off"></small><button id="clr" hidden>Clear</button><b id="sum">€0</b></div></div>
 <main id="m"><p>Loading…</p></main>
 <script>
 fetch("index.html",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
  var d=new DOMParser().parseFromString(t,"text/html"),m=document.getElementById("m");m.innerHTML="";
  d.querySelectorAll('.card[data-tags="Home"]:not(.sold)').forEach(function(c){m.appendChild(document.importNode(c,true))});
+ var cs=[].slice.call(m.querySelectorAll(".card")),g=function(i){return document.getElementById(i)};
+ function name(c){return c.querySelector("h2").textContent}
+ function upd(){var on=cs.filter(function(c){return c.classList.contains("on")}),t=0,k=0;
+  on.forEach(function(c){t+=parseFloat(c.querySelector(".price").textContent.replace(/[^0-9.]/g,""))||0;if(/^(IKEA KALLAX|Low white bookshelf)/.test(name(c)))k++});
+  var both=k===2;if(both)t-=5;
+  g("n").textContent=on.length?on.length+(on.length>1?" items":" item")+" selected":"Nothing selected yet";
+  g("off").textContent=both?"incl. €5 off for both shelves":"";g("sum").textContent="€"+t;g("clr").hidden=!on.length}
+ function tog(c){c.setAttribute("aria-pressed",c.classList.toggle("on"));upd()}
+ cs.forEach(function(c){c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-pressed","false");c.setAttribute("aria-label",name(c)+", "+c.querySelector(".price").textContent);
+  c.onclick=function(){tog(c)};c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(c)}}});
+ g("clr").onclick=function(){cs.forEach(function(c){c.classList.remove("on");c.setAttribute("aria-pressed","false")});upd()};
 }).catch(function(){document.getElementById("m").textContent="The list could not be loaded. Please reload the page."});
 </script>
 </body>
